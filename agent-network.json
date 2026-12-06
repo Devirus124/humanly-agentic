@@ -1,0 +1,104 @@
+{
+  "name": "humanly-agentic",
+  "version": "1.0.0",
+  "title": "Humanly Agentic — Humanly as an Open Agent Network",
+  "site": "https://humanlyai.app/",
+  "description": "Publishes Humanly's content-intelligence abilities — detect AI signals, inspect provenance, clean documents, prove authorship — as a discoverable network of four cooperating agents.",
+  "runtime": {
+    "file": "runtime (inline, this page)",
+    "environment": "browser",
+    "requires_user_key": false
+  },
+  "consent": {
+    "rule": "Agents must request explicit user consent before any irreversible action.",
+    "irreversible_actions": [
+      "clean_document",
+      "publish_disclosure"
+    ]
+  },
+  "agents": [
+    {
+      "id": "humanly.detector",
+      "name": "Detector",
+      "capability": "ai-signal-analysis",
+      "description": "Analyses text for AI-writing signals and returns a plain-language signal report.",
+      "inputs": [
+        "text/plain",
+        "document"
+      ],
+      "outputs": [
+        "signal-report"
+      ],
+      "actions": [
+        "analyze_text"
+      ]
+    },
+    {
+      "id": "humanly.inspector",
+      "name": "Inspector",
+      "capability": "provenance-inspection",
+      "description": "Inspects metadata, hidden characters, embedded links and contact details, and other provenance clues travelling with the content.",
+      "inputs": [
+        "document",
+        "file"
+      ],
+      "outputs": [
+        "provenance-findings"
+      ],
+      "actions": [
+        "inspect_document"
+      ]
+    },
+    {
+      "id": "humanly.cleaner",
+      "name": "Cleaner",
+      "capability": "document-cleaning",
+      "description": "Removes hidden characters and privacy-sensitive information. Irreversible: requires consent.",
+      "inputs": [
+        "document",
+        "provenance-findings"
+      ],
+      "outputs": [
+        "clean-document"
+      ],
+      "actions": [
+        "clean_document"
+      ],
+      "requires_consent": true
+    },
+    {
+      "id": "humanly.prover",
+      "name": "Prover",
+      "capability": "disclosure-and-authorship",
+      "description": "Produces an AI-use disclosure and authorship record from the full run.",
+      "inputs": [
+        "run-record"
+      ],
+      "outputs": [
+        "disclosure-statement"
+      ],
+      "actions": [
+        "write_disclosure"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "humanly.detector",
+      "to": "humanly.inspector",
+      "passes": "document + signal-report"
+    },
+    {
+      "from": "humanly.inspector",
+      "to": "humanly.cleaner",
+      "passes": "document + provenance-findings"
+    },
+    {
+      "from": "humanly.cleaner",
+      "to": "humanly.prover",
+      "passes": "clean-document + run-record"
+    }
+  ],
+  "author": "Elijah Otor",
+  "challenge": "Cognizant Open Agentic Web Challenge (Devpost)"
+}
