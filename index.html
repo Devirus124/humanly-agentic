@@ -8,6 +8,8 @@
 <link rel="agent-manifest" href="agent-manifest.json" type="application/json" />
 <link rel="alternate" type="application/json" href="humanly_agentic.network.json" title="Humanly Agentic network definition" />
 <title>Humanly Agentic — Humanly as an Open Agent Network</title>
+<link rel="stylesheet" href="assistant.css" />
+<script type="module" src="site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -262,7 +264,8 @@
     <h1>Humanly, made <em>agent-readable.</em></h1>
     <p class="lede">Humanly already answers one question better than most tools: <strong>what happened to this content?</strong> Humanly Agentic publishes that ability as an open agent network — four cooperating agents, declared in a public network file so any browser, user, or other agentic website can discover, call, and verify them.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#workspace">Run the agent network</a>
+      <a class="btn btn-primary" href="#assistant">Ask the assistant</a>
+      <a class="btn btn-ghost" href="#workspace">Run the local workspace</a>
       <a class="btn btn-ghost" href="#network-json">View agent-manifest.json</a>
       <a class="btn btn-ghost" href="https://humanlyai.app/" target="_blank" rel="noopener">Visit humanlyai.app</a>
       <a class="btn btn-ghost" href="agent-manifest.json">agent-manifest.json</a>
@@ -284,16 +287,16 @@
   <!-- LIVE WORKSPACE -->
   <section id="workspace">
     <div class="wrap">
-      <div class="sec-head"><h2>The interface — run it here</h2><span class="tag">runtime: browser · no server · your text never leaves this page</span></div>
-      <p class="sec-sub">This is the working interface for the network, running entirely in your browser. Paste any text, run the network, and watch the agents hand the document to each other. The Cleaner pauses for consent before it changes anything.</p>
+      <div class="sec-head"><h2>The local workspace — no key needed</h2><span class="tag">deterministic tools · run in your browser · text stays on this page</span></div>
+      <p class="sec-sub">These four deterministic tools run entirely in your browser and send nothing anywhere. Paste any text and watch each step hand the document to the next. The Cleaner pauses for consent before it changes anything. To run the published agent network itself on a model, use the assistant below with your own AI provider key.</p>
 
       <div class="workspace">
         <div class="ws-grid">
           <div class="ws-in">
             <label for="doc-input">Document in</label>
-            <textarea data-agent-check="input" id="doc-input" placeholder="Paste a paragraph here — an AI draft, an article, anything you are about to publish…"></textarea>
+            <textarea id="doc-input" placeholder="Paste a paragraph here — an AI draft, an article, anything you are about to publish…"></textarea>
             <div class="ws-tools">
-              <button data-agent-check="send" class="btn btn-primary" id="run-btn" type="button">Run agent network</button>
+              <button class="btn btn-primary" id="run-btn" type="button">Run agent network</button>
               <button class="small-btn" id="sample-btn" type="button">Load sample text</button>
               <span class="hint" id="char-count">0 characters</span>
             </div>
@@ -352,6 +355,24 @@
     </div>
   </section>
 
+  <!-- BYOK ASSISTANT: runs the published network on the visitor's own model key -->
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="assistant-heading">Ask Humanly Agentic</h2><span class="tag">network: humanly_agentic · front agent: humanly_assistant · bring your own key</span></div>
+      <p class="sec-sub">This chat runs the published agent network — Detector, Inspector, Cleaner and Prover — in your browser, on a model from the AI provider you choose. Paste a document and ask for a signal check, a provenance inspection, cleaning, or an AI-use disclosure. Cleaning is irreversible, so the browser asks you to confirm before it runs.</p>
+      <p class="assistant-note">Your messages, and any document text you give the assistant, go to the LLM provider you choose in the settings below — that is how the agents run. No key is stored in this site or sent to Humanly; your key is saved in this browser. The deterministic workspace above stays local and sends nothing.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the local workspace above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- AGENTS -->
   <section id="agents">
     <div class="wrap">
@@ -402,7 +423,7 @@
   <section id="network-json">
     <div class="wrap">
       <div class="sec-head"><h2>The network file</h2><span class="tag">agent-manifest.json · public · machine-readable</span></div>
-      <p class="sec-sub">The challenge's minimum viable spec asks for three things on a public page: a <span class="mono">.json</span> file describing the agent network, a runtime file that runs it in the browser, and an interface to interact with it. This page is the interface; the file below is the network; the runtime is the script that just ran the agents above.</p>
+      <p class="sec-sub">The challenge's minimum viable spec asks for three things on a public page: a <span class="mono">.json</span> file describing the agent network, a runtime file that runs it in the browser, and an interface to interact with it. This page is the interface; the file below is the network; the browser runtime in the assistant above loads that network and runs its agents on the visitor's own model key.</p>
 
       <div class="codebox">
         <div class="bar">
@@ -423,7 +444,7 @@
         <div class="spec-item">
           <span class="ok">SPEC 02 — RUNTIME</span>
           <h3>Runs in the browser</h3>
-          <p>The runtime loads the network definition, runs the agents in order, enforces the consent pause, and keeps the document on the visitor's device.</p>
+          <p>The runtime loads the network definition and runs the agents in the visitor's browser on their own AI provider key (bring your own key — no key is stored in this site). The four site actions themselves are deterministic and run locally; cleaning still pauses for consent.</p>
         </div>
         <div class="spec-item">
           <span class="ok">SPEC 03 — INTERFACE</span>
@@ -447,7 +468,7 @@
 
 Humanly (humanlyai.app) helps writers, teachers, and publishers answer one question: what happened to this content? It detects AI-writing signals, inspects metadata and provenance, cleans privacy-sensitive information, and produces AI-use disclosures and authorship evidence.
 
-Humanly Agentic publishes those abilities as an open agentic website. A public agent-manifest.json declares four cooperating agents — Detector, Inspector, Cleaner, and Prover — with their capabilities, inputs, outputs, and actions, so any browser or other agentic website can discover and call them. A browser runtime runs the network in order on the visitor's own device, and an interface lets anyone paste a document and watch the agents work.
+Humanly Agentic publishes those abilities as an open agentic website. A public agent-manifest.json declares four cooperating agents — Detector, Inspector, Cleaner, and Prover — with their capabilities, inputs, outputs, and actions, so any browser or other agentic website can discover and call them. A browser runtime runs the network in the visitor's browser on their own AI provider key (bring your own key), calling the site's own deterministic actions, and an interface lets anyone paste a document and watch the agents work. A local workspace on the same page runs the same four tools with no key and sends nothing anywhere.
 
 Because cleaning a document is irreversible, the network follows the spec's consent pattern: the Cleaner pauses and asks the user before it changes anything. The run ends with the Prover, which turns the whole process into a disclosure statement the author can publish alongside the work — provenance as a habit, not an afterthought.
 
@@ -472,7 +493,7 @@ Built with standard web technologies (HTML, JSON, JavaScript) by Elijah Otor, fo
             <li><span class="tick done">✓</span><span>Devpost registration<b class="sub" style="display:block">Done — solo, as Devirus124</b></span></li>
             <li><span class="tick done">✓</span><span>Project chosen<b class="sub" style="display:block">Humanly — humanlyai.app</b></span></li>
             <li><span class="tick done">✓</span><span>Agent network file<b class="sub" style="display:block">agent-manifest.json + humanly_agentic.network.json — served at this site root</b></span></li>
-            <li><span class="tick done">✓</span><span>Browser runtime + interface<b class="sub" style="display:block">The live workspace above</b></span></li>
+            <li><span class="tick done">✓</span><span>Browser runtime + interface<b class="sub" style="display:block">BYOK assistant above, plus the local workspace</b></span></li>
             <li><span class="tick done">✓</span><span>Project description<b class="sub" style="display:block">Drafted — paste into Devpost</b></span></li>
             <li><span class="tick todo">!</span><span>Screenshots<b class="sub" style="display:block">Capture this page: hero, a live run, the JSON</b></span></li>
             <li><span class="tick todo">!</span><span>Demo video, under 2 minutes<b class="sub" style="display:block">You on camera, your voice — script on this page. AI narration is not allowed.</b></span></li>
@@ -496,7 +517,13 @@ Built with standard web technologies (HTML, JSON, JavaScript) by Elijah Otor, fo
 
 <div class="toast" id="toast" role="status"></div>
 
-<script>
+<script type="module">
+import {
+  analyzeText as coreAnalyzeText,
+  inspectDocument as coreInspectDocument,
+  cleanDocument as coreCleanDocument,
+  writeDisclosure as coreWriteDisclosure,
+} from "./humanly-core.js";
 (function(){
   "use strict";
 
@@ -541,7 +568,7 @@ Built with standard web technologies (HTML, JSON, JavaScript) by Elijah Otor, fo
     "title": "Humanly Agentic — Humanly as an Open Agent Network",
     "site": "https://humanlyai.app/",
     "description": "Publishes Humanly's content-intelligence abilities — detect AI signals, inspect provenance, clean documents, prove authorship — as a discoverable network of four cooperating agents.",
-    "runtime": { "file": "runtime (inline, this page)", "environment": "browser", "requires_user_key": false },
+    "runtime": { "file": "runtime/index.js (browser runtime, mounted by site.js)", "environment": "browser", "requires_user_key": true, "router": "https://api.otari.ai/api/v1" },
     "consent": {
       "rule": "Agents must request explicit user consent before any irreversible action.",
       "irreversible_actions": ["clean_document", "publish_disclosure"]
@@ -648,78 +675,43 @@ Built with standard web technologies (HTML, JSON, JavaScript) by Elijah Otor, fo
   }
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
-  var AI_PHRASES = [
-    "it is important to note", "it's important to note", "it is worth noting",
-    "in today's", "rapidly evolving", "furthermore", "moreover", "in conclusion",
-    "leverage", "leveraging", "cutting-edge", "cutting edge", "delve",
-    "paradigm shift", "streamline", "harnessing the power", "navigate the complexities",
-    "plays a crucial role", "unlock new opportunities", "in the realm of",
-    "when it comes to", "a testament to", "ever-evolving", "landscape"
-  ];
-
+  /* The workspace and the assistant's site actions share humanly-core.js,
+     so both follow exactly the same deterministic rules. */
   function runDetector(text){
-    var lower = text.toLowerCase();
-    var found = [];
-    AI_PHRASES.forEach(function(p){ if (lower.indexOf(p) !== -1) found.push(p); });
-    var sentences = text.split(/[.!?]+/).filter(function(s){ return s.trim().length > 3; });
-    var words = text.trim().split(/\s+/).filter(Boolean);
-    var avgLen = sentences.length ? Math.round(words.length / sentences.length) : words.length;
-    var level = found.length >= 4 ? 'High' : (found.length >= 2 ? 'Moderate' : (found.length === 1 ? 'Low–moderate' : 'Low'));
-    state.detector = { found: found, level: level, words: words.length, sentences: sentences.length, avgLen: avgLen };
-    return level + ' AI-signal level (demo heuristics).\n' +
-      '• ' + words.length + ' words · ' + sentences.length + ' sentences · ~' + avgLen + ' words per sentence\n' +
-      (found.length
-        ? '• Flagged phrasing: ' + found.slice(0, 6).join(' · ') + (found.length > 6 ? ' (+' + (found.length - 6) + ' more)' : '')
+    var r = coreAnalyzeText(text);
+    state.detector = { found: r.flaggedPhrasing, level: r.signalLevel, words: r.wordCount, sentences: r.sentenceCount, avgLen: r.averageWordsPerSentence };
+    return r.signalLevel + ' AI-signal level (demo heuristics — an indication, not proof of authorship).\n' +
+      '• ' + r.wordCount + ' words · ' + r.sentenceCount + ' sentences · ~' + r.averageWordsPerSentence + ' words per sentence\n' +
+      (r.flaggedPhrasing.length
+        ? '• Flagged phrasing: ' + r.flaggedPhrasing.slice(0, 6).join(' · ') + (r.flaggedPhrasing.length > 6 ? ' (+' + (r.flaggedPhrasing.length - 6) + ' more)' : '')
         : '• No common AI phrasing patterns matched.');
   }
 
   function runInspector(text){
-    var findings = [];
-    var zw = (text.match(/[\u200B\u200C\u200D\uFEFF]/g) || []).length;
-    if (zw) findings.push(zw + ' hidden zero-width character' + (zw > 1 ? 's' : '') + ' — invisible in normal view, often left by copy-paste from AI tools');
-    var emails = text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [];
-    if (emails.length) findings.push(emails.length + ' email address' + (emails.length > 1 ? 'es' : '') + ' visible in the text: ' + emails.join(', '));
-    var urls = text.match(/https?:\/\/[^\s)]+/g) || [];
-    if (urls.length) findings.push(urls.length + ' link' + (urls.length > 1 ? 's' : '') + ' embedded: ' + urls.join(', '));
-    var smart = (text.match(/[“”‘’]/g) || []).length;
-    if (smart) findings.push(smart + ' smart quote' + (smart > 1 ? 's' : '') + ' — a common fingerprint of word-processor or AI-tool output');
-    var dbl = (text.match(/ {2,}/g) || []).length;
-    if (dbl) findings.push(dbl + ' run' + (dbl > 1 ? 's' : '') + ' of double spaces');
-    if (/ai assistance|generated by|written by (chatgpt|claude|gpt)/i.test(text)) findings.push('The text itself mentions AI assistance — worth matching against the final disclosure');
-    state.inspector = { findings: findings, emails: emails, zeroWidth: zw };
-    return findings.length
-      ? findings.length + ' finding' + (findings.length > 1 ? 's' : '') + ':\n• ' + findings.join('\n• ')
+    var r = coreInspectDocument(text);
+    state.inspector = { findings: r.findings, emails: r.emails, zeroWidth: r.zeroWidthCount };
+    return r.findings.length
+      ? r.findings.length + ' finding' + (r.findings.length > 1 ? 's' : '') + ':\n• ' + r.findings.join('\n• ')
       : 'Nothing hidden found. No zero-width characters, contact details, or embedded links in this text.';
   }
 
   function cleanDocument(text){
-    var cleaned = text
-      .replace(/[\u200B\u200C\u200D\uFEFF]/g, '')
-      .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email removed]')
-      .replace(/[ \t]{2,}/g, ' ')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim();
-    state.cleaned = cleaned;
-    var changes = [];
-    if (state.inspector.zeroWidth) changes.push('removed ' + state.inspector.zeroWidth + ' hidden character' + (state.inspector.zeroWidth > 1 ? 's' : ''));
-    if (state.inspector.emails.length) changes.push('redacted ' + state.inspector.emails.length + ' email address' + (state.inspector.emails.length > 1 ? 'es' : ''));
-    changes.push('normalised spacing');
-    return changes;
+    var r = coreCleanDocument(text);
+    state.cleaned = r.cleanedText;
+    return r.changes;
   }
 
   function writeDisclosure(){
-    var d = new Date();
-    var dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    var text =
-      'AI-USE DISCLOSURE — ' + dateStr + '\n' +
-      'This document was reviewed with Humanly Agentic, an open agent network built on Humanly (humanlyai.app).\n' +
-      '• Detector: ' + state.detector.level + ' AI-writing signal level across ' + state.detector.words + ' words' +
-        (state.detector.found.length ? '; flagged phrasing included ' + state.detector.found.slice(0, 3).join(', ') + '.' : '.') + '\n' +
-      '• Inspector: ' + (state.inspector.findings.length ? state.inspector.findings.length + ' provenance finding(s) recorded.' : 'no hidden material found.') + '\n' +
-      '• Cleaner: ' + (state.cleanedApplied ? 'applied with the author\u2019s consent — ' + state.cleanChanges.join(', ') + '.' : 'skipped at the author\u2019s request; the original text was kept.') + '\n' +
-      'The author reviewed this disclosure and takes responsibility for the final text.';
-    state.disclosure = text;
-    return text;
+    var r = coreWriteDisclosure({
+      signalLevel: state.detector.level,
+      wordCount: state.detector.words,
+      flaggedPhrasing: state.detector.found,
+      findingsCount: state.inspector.findings.length,
+      cleanedApplied: state.cleanedApplied,
+      cleanChanges: state.cleanChanges,
+    });
+    state.disclosure = r.disclosure;
+    return r.disclosure;
   }
 
   var consentResolve = null;

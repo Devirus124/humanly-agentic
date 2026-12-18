@@ -1,18 +1,14 @@
 {
   "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "website_analyze_text",
-      "website_inspect_document",
-      "website_clean_document",
-      "website_write_disclosure"
-    ],
-    "effects": {
-      "website_analyze_text": "read",
-      "website_inspect_document": "read",
-      "website_clean_document": "irreversible",
-      "website_write_disclosure": "write"
-    },
-    "version": 1
+      "analyze_text",
+      "inspect_document",
+      "clean_document",
+      "write_disclosure"
+    ]
   },
   "agent_mcp": {
     "available": false,
@@ -28,7 +24,8 @@
     "direct_byok": true,
     "mode": "static",
     "public_mcp_facade": false,
-    "self_contained_runtime": true
+    "self_contained_runtime": true,
+    "direct_mcp_requires_cors": true
   },
   "description": "Humanly (humanlyai.app) published as an open agent network: detect AI-writing signals, inspect provenance, clean documents with consent, and prove authorship with an AI-use disclosure.",
   "linking": {
@@ -51,7 +48,7 @@
   },
   "networks": [
     {
-      "description": "Four cooperating agents — Detector, Inspector, Cleaner and Prover — that answer one question about a document: what happened to this content? Cleaning is irreversible, so the network asks for consent before it runs.",
+      "description": "Paste a document: check AI-writing signals, inspect provenance, clean it with your consent, and write an AI-use disclosure.",
       "front_man": "humanly_assistant",
       "hocon": "./humanly_agentic.network.json",
       "name": "humanly_agentic",
@@ -59,7 +56,8 @@
         "Check this draft for AI-writing signals and hidden characters.",
         "What metadata and contact details are travelling with this document?",
         "Clean this document, but ask me before you change anything.",
-        "Write an AI-use disclosure for this article."
+        "Write an AI-use disclosure for this article.",
+        "Can you publish this article for me or prove who wrote it?"
       ],
       "tags": [
         "agentified-website",
@@ -71,11 +69,11 @@
   "peer_policy": {
     "deny_origins": [],
     "mode": "closed",
-    "note": "Calls no partner sites. The only irreversible action, clean_document, requires explicit user consent before it runs."
+    "note": "Calls no partner sites. Local agents and page-local actions only. The only irreversible action, clean_document, requires explicit user consent before it runs."
   },
   "spec_version": "0.3",
   "theme": {
-    "primary": "#ff6c47"
+    "primary": "#0e7a4f"
   },
   "llm_router": {
     "base_url": "https://api.otari.ai/api/v1",

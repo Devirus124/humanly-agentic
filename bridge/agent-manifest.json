@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "humanly_agentic"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

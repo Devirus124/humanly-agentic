@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "humanly_agentic",
+        "humanly_assistant"
+      ],
+      "front_man": "humanly_assistant",
+      "network": "humanly_agentic",
+      "url": "humanly_agentic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
