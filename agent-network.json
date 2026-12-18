@@ -2,7 +2,7 @@
   "name": "humanly-agentic",
   "version": "1.0.0",
   "title": "Humanly Agentic — Humanly as an Open Agent Network",
-  "site": "https://humanlyai.app/",
+  "site": "https://devirus124.github.io/humanly-agentic/",
   "description": "Publishes Humanly's content-intelligence abilities — detect AI signals, inspect provenance, clean documents, prove authorship — as a discoverable network of four cooperating agents.",
   "runtime": {
     "file": "runtime (inline, this page)",
@@ -100,5 +100,7 @@
     }
   ],
   "author": "Elijah Otor",
-  "challenge": "Cognizant Open Agentic Web Challenge (Devpost)"
+  "challenge": "Cognizant Open Agentic Web Challenge (Devpost)",
+  "manifest": "agent-manifest.json",
+  "network_definition": "humanly_agentic.network.json"
 }

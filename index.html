@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<link rel="agent-manifest" href="agent-manifest.json" type="application/json" />
+<link rel="alternate" type="application/json" href="humanly_agentic.network.json" title="Humanly Agentic network definition" />
 <title>Humanly Agentic — Humanly as an Open Agent Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,13 +258,16 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="filetag">agent-network.json · defined on this page · for humanlyai.app</span>
+    <span class="filetag">agent-manifest.json · served at this site root · for humanlyai.app</span>
     <h1>Humanly, made <em>agent-readable.</em></h1>
     <p class="lede">Humanly already answers one question better than most tools: <strong>what happened to this content?</strong> Humanly Agentic publishes that ability as an open agent network — four cooperating agents, declared in a public network file so any browser, user, or other agentic website can discover, call, and verify them.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#workspace">Run the agent network</a>
-      <a class="btn btn-ghost" href="#network-json">View agent-network.json</a>
+      <a class="btn btn-ghost" href="#network-json">View agent-manifest.json</a>
       <a class="btn btn-ghost" href="https://humanlyai.app/" target="_blank" rel="noopener">Visit humanlyai.app</a>
+      <a class="btn btn-ghost" href="agent-manifest.json">agent-manifest.json</a>
+      <a class="btn btn-ghost" href="humanly_agentic.network.json">humanly_agentic.network.json</a>
+      <a class="btn btn-ghost" href="links.json">links.json</a>
     </div>
     <p class="hero-note">The four things Humanly does for people — Detect, Inspect, Clean, Prove — become four agents with declared inputs, outputs, and actions. Cleaning is irreversible, so the network asks for consent before it runs, exactly as the open agentic web spec expects.</p>
 
@@ -286,9 +291,9 @@
         <div class="ws-grid">
           <div class="ws-in">
             <label for="doc-input">Document in</label>
-            <textarea id="doc-input" placeholder="Paste a paragraph here — an AI draft, an article, anything you are about to publish…"></textarea>
+            <textarea data-agent-check="input" id="doc-input" placeholder="Paste a paragraph here — an AI draft, an article, anything you are about to publish…"></textarea>
             <div class="ws-tools">
-              <button class="btn btn-primary" id="run-btn" type="button">Run agent network</button>
+              <button data-agent-check="send" class="btn btn-primary" id="run-btn" type="button">Run agent network</button>
               <button class="small-btn" id="sample-btn" type="button">Load sample text</button>
               <span class="hint" id="char-count">0 characters</span>
             </div>
@@ -396,12 +401,12 @@
   <!-- NETWORK JSON + SPEC -->
   <section id="network-json">
     <div class="wrap">
-      <div class="sec-head"><h2>The network file</h2><span class="tag">agent-network.json · public · machine-readable</span></div>
+      <div class="sec-head"><h2>The network file</h2><span class="tag">agent-manifest.json · public · machine-readable</span></div>
       <p class="sec-sub">The challenge's minimum viable spec asks for three things on a public page: a <span class="mono">.json</span> file describing the agent network, a runtime file that runs it in the browser, and an interface to interact with it. This page is the interface; the file below is the network; the runtime is the script that just ran the agents above.</p>
 
       <div class="codebox">
         <div class="bar">
-          <span>agent-network.json</span>
+          <span id="json-name">agent-manifest.json</span>
           <span class="sp"></span>
           <button id="copy-json" type="button">Copy JSON</button>
           <button id="download-json" type="button">Download .json</button>
@@ -442,7 +447,7 @@
 
 Humanly (humanlyai.app) helps writers, teachers, and publishers answer one question: what happened to this content? It detects AI-writing signals, inspects metadata and provenance, cleans privacy-sensitive information, and produces AI-use disclosures and authorship evidence.
 
-Humanly Agentic publishes those abilities as an open agentic website. A public agent-network.json declares four cooperating agents — Detector, Inspector, Cleaner, and Prover — with their capabilities, inputs, outputs, and actions, so any browser or other agentic website can discover and call them. A browser runtime runs the network in order on the visitor's own device, and an interface lets anyone paste a document and watch the agents work.
+Humanly Agentic publishes those abilities as an open agentic website. A public agent-manifest.json declares four cooperating agents — Detector, Inspector, Cleaner, and Prover — with their capabilities, inputs, outputs, and actions, so any browser or other agentic website can discover and call them. A browser runtime runs the network in order on the visitor's own device, and an interface lets anyone paste a document and watch the agents work.
 
 Because cleaning a document is irreversible, the network follows the spec's consent pattern: the Cleaner pauses and asks the user before it changes anything. The run ends with the Prover, which turns the whole process into a disclosure statement the author can publish alongside the work — provenance as a habit, not an afterthought.
 
@@ -466,14 +471,14 @@ Built with standard web technologies (HTML, JSON, JavaScript) by Elijah Otor, fo
           <ul class="checklist">
             <li><span class="tick done">✓</span><span>Devpost registration<b class="sub" style="display:block">Done — solo, as Devirus124</b></span></li>
             <li><span class="tick done">✓</span><span>Project chosen<b class="sub" style="display:block">Humanly — humanlyai.app</b></span></li>
-            <li><span class="tick done">✓</span><span>Agent network file<b class="sub" style="display:block">agent-network.json — on this page, downloadable</b></span></li>
+            <li><span class="tick done">✓</span><span>Agent network file<b class="sub" style="display:block">agent-manifest.json + humanly_agentic.network.json — served at this site root</b></span></li>
             <li><span class="tick done">✓</span><span>Browser runtime + interface<b class="sub" style="display:block">The live workspace above</b></span></li>
             <li><span class="tick done">✓</span><span>Project description<b class="sub" style="display:block">Drafted — paste into Devpost</b></span></li>
             <li><span class="tick todo">!</span><span>Screenshots<b class="sub" style="display:block">Capture this page: hero, a live run, the JSON</b></span></li>
             <li><span class="tick todo">!</span><span>Demo video, under 2 minutes<b class="sub" style="display:block">You on camera, your voice — script on this page. AI narration is not allowed.</b></span></li>
             <li><span class="tick todo">!</span><span>Submit on Devpost<b class="sub" style="display:block">Before 11 Jan 2027, 16:00 UTC. Keep the site live until judging ends (18 Jan).</b></span></li>
           </ul>
-          <p style="margin-top:14px">One build note: this page is the public face and working demo of the network. For the final entry, host the same <span class="mono">agent-network.json</span> alongside humanlyai.app (or link this page as the project URL) so judges land on the live network either way.</p>
+          <p style="margin-top:14px">One build note: this page is the public face and working demo of the network. For the final entry, keep this site live through judging (11–18 Jan 2027) so the Stage 1 script can fetch <span class="mono">agent-manifest.json</span>, <span class="mono">humanly_agentic.network.json</span> and <span class="mono">links.json</span> directly.</p>
         </div>
       </div>
     </div>
@@ -590,19 +595,24 @@ Built with standard web technologies (HTML, JSON, JavaScript) by Elijah Otor, fo
   };
   var jsonStr = JSON.stringify(NETWORK, null, 2);
   document.getElementById('json-view').textContent = jsonStr;
+  fetch('agent-manifest.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(m){
+    jsonStr = JSON.stringify(m, null, 2);
+    document.getElementById('json-view').textContent = jsonStr;
+    var tag=document.querySelector('.filetag'); if(tag) tag.textContent='agent-manifest.json · served ✓ · '+(m.networks&&m.networks[0]?m.networks[0].name:'humanly_agentic');
+  }).catch(function(){ /* embedded fallback remains visible */ });
 
   document.getElementById('copy-json').addEventListener('click', function(){
-    copyText(jsonStr, 'agent-network.json copied.');
+    copyText(jsonStr, 'agent-manifest.json copied.');
   });
   document.getElementById('download-json').addEventListener('click', function(){
     var blob = new Blob([jsonStr], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href = url; a.download = 'agent-network.json';
+    a.href = url; a.download = 'agent-manifest.json';
     document.body.appendChild(a); a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
-    showToast('agent-network.json downloaded.');
+    showToast('agent-manifest.json downloaded.');
   });
   document.getElementById('copy-desc').addEventListener('click', function(){
     copyText(document.getElementById('desc-text').textContent.trim(), 'Project description copied — paste it into Devpost.');

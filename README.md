@@ -10,7 +10,9 @@ privacy-sensitive information, and produces AI-use disclosures and authorship
 evidence.
 
 Humanly Agentic publishes those abilities as an open agentic website. A
-public `agent-network.json` declares four cooperating agents — Detector,
+public `agent-manifest.json` declares the network and its front agent,
+`humanly_agentic`, coordinated by `humanly_assistant`, with four cooperating
+specialist agents — Detector,
 Inspector, Cleaner, and Prover — with their capabilities, inputs, outputs,
 and actions, so any browser or other agentic website can discover and call
 them. A browser runtime runs the network in order on the visitor's own
@@ -28,15 +30,23 @@ as a habit, not an afterthought.
 No build step, no server needed. Open `index.html` in any modern browser,
 or serve the folder with any static host.
 
-- Live site: https://muse.ai/s/humanly-agentic-xaxx6yulxvxnxczk/f8sVL5tcOXFlGS2TjRGbll5V645NmoqsapKs6EeOqF0
+- Live site: https://devirus124.github.io/humanly-agentic/
+- Manifest: https://devirus124.github.io/humanly-agentic/agent-manifest.json
+- Network: https://devirus124.github.io/humanly-agentic/humanly_agentic.network.json
 - Spec: [Minimum Viable Specification for a Worldwide Agentic Web (MVP Profile 0.3)](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
 
 ## Files
 
 - `index.html` — the whole site: the live agent workspace, the network file
   viewer, the spec mapping, and the Devpost submission pack.
-- `agent-network.json` — the published agent-network definition (the same
-  file the page shows and offers for download).
+- `agent-manifest.json` — Stage 1 site manifest (networks, front agent,
+  router metadata, closed peer policy, site actions).
+- `humanly_agentic.network.json` — resolved Neuro SAN-style network
+  definition: front assistant plus Detector, Inspector, Cleaner and Prover.
+  `clean_document` is irreversible and requires explicit consent.
+- `links.json` — peer-network link map (no partner peers).
+- `agent-network.json` — legacy human-readable summary kept for reference.
+- `.nojekyll` — ensures GitHub Pages serves every file as-is.
 
 ## Challenge
 

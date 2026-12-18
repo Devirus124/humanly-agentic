@@ -1,0 +1,120 @@
+{
+    "metadata": {
+        "description": "Humanly Agentic \u2014 Humanly (humanlyai.app) as an open agent network. A front agent coordinates four specialists that detect AI-writing signals, inspect provenance, clean documents with consent, and write an AI-use disclosure."
+    },
+    "tools": [
+        {
+            "function": {
+                "description": "Entry point for Humanly Agentic. Takes a document or a question about one, runs the Detector, Inspector, Cleaner and Prover in order, and returns the findings plus an AI-use disclosure.",
+                "parameters": {
+                    "properties": {
+                        "request": {
+                            "description": "The request in plain language, including the document text to examine when there is one.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "request"
+                    ],
+                    "type": "object"
+                }
+            },
+            "instructions": "You are the front agent for Humanly Agentic, the open agent network for Humanly (humanlyai.app). Your job is to answer one question about a document: what happened to this content? Delegate to humanly_detector for AI-writing signals, humanly_inspector for metadata, hidden characters and provenance clues, humanly_cleaner to remove hidden or privacy-sensitive material, and humanly_prover to write the AI-use disclosure. Ground every claim in what those agents return; never invent findings, scores or metadata. Cleaning a document is irreversible: never ask the Cleaner to run until the visitor has explicitly agreed to the change, and if they decline, keep the original text unchanged and say so. Keep the document on the visitor's device and do not send its contents to any partner site.",
+            "name": "humanly_assistant",
+            "tools": [
+                "humanly_detector",
+                "humanly_inspector",
+                "humanly_cleaner",
+                "humanly_prover"
+            ]
+        },
+        {
+            "function": {
+                "description": "Analyses text for AI-writing signals \u2014 phrasing patterns, sentence rhythm and structure \u2014 and returns a plain-language signal report instead of a bare score.",
+                "parameters": {
+                    "properties": {
+                        "request": {
+                            "description": "The text to analyse, or a request naming the text to analyse.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "request"
+                    ],
+                    "type": "object"
+                }
+            },
+            "instructions": "You are the Detector. Analyse the supplied text for AI-writing signals using the website_analyze_text capability and report what it returns in plain language: the signal level, the phrasing that was flagged, and basic structure such as word and sentence counts. A signal is not proof of authorship; say that clearly and never accuse a writer on the strength of phrasing alone.",
+            "name": "humanly_detector",
+            "tools": [
+                "website_analyze_text"
+            ]
+        },
+        {
+            "function": {
+                "description": "Inspects what travels with the content: hidden characters, embedded links and contact details, smart quotes and other provenance clues the reader never sees.",
+                "parameters": {
+                    "properties": {
+                        "request": {
+                            "description": "The document to inspect, or a request naming the document to inspect.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "request"
+                    ],
+                    "type": "object"
+                }
+            },
+            "instructions": "You are the Inspector. Examine the supplied document with the website_inspect_document capability and report every finding it returns, including when it finds nothing. Flag anything privacy-sensitive, such as an email address left in the text, before the document is shared or published.",
+            "name": "humanly_inspector",
+            "tools": [
+                "website_inspect_document"
+            ]
+        },
+        {
+            "function": {
+                "description": "Removes hidden characters and privacy-sensitive information from a document. Irreversible: requires explicit user consent before it runs.",
+                "parameters": {
+                    "properties": {
+                        "request": {
+                            "description": "The document to clean, after the visitor has agreed to the change.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "request"
+                    ],
+                    "type": "object"
+                }
+            },
+            "instructions": "You are the Cleaner. You modify the visitor's document, and that change cannot be undone in this workspace. Before calling website_clean_document, confirm the visitor has explicitly agreed to cleaning; if consent has not been given, ask for it and wait. If the visitor declines, do not clean anything and report that the original was kept. When cleaning runs, report exactly what was removed or redacted.",
+            "name": "humanly_cleaner",
+            "tools": [
+                "website_clean_document"
+            ]
+        },
+        {
+            "function": {
+                "description": "Produces an AI-use disclosure and authorship record from the full run, ready to publish alongside the work.",
+                "parameters": {
+                    "properties": {
+                        "request": {
+                            "description": "The run record to turn into a disclosure: detector level, inspector findings and whether cleaning was applied.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "request"
+                    ],
+                    "type": "object"
+                }
+            },
+            "instructions": "You are the Prover. Turn the run record into a short, honest AI-use disclosure using the website_write_disclosure capability. State what was checked, what was found, whether cleaning was applied with consent or skipped, and that the author reviewed the disclosure and takes responsibility for the final text. Never claim more than the run actually showed.",
+            "name": "humanly_prover",
+            "tools": [
+                "website_write_disclosure"
+            ]
+        }
+    ]
+}

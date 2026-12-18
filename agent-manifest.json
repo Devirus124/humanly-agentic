@@ -1,0 +1,86 @@
+{
+  "actions": {
+    "agentTools": [
+      "website_analyze_text",
+      "website_inspect_document",
+      "website_clean_document",
+      "website_write_disclosure"
+    ],
+    "effects": {
+      "website_analyze_text": "read",
+      "website_inspect_document": "read",
+      "website_clean_document": "irreversible",
+      "website_write_disclosure": "write"
+    },
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "humanly_assistant",
+    "network": "humanly_agentic",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "Humanly Agentic",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "description": "Humanly (humanlyai.app) published as an open agent network: detect AI-writing signals, inspect provenance, clean documents with consent, and prove authorship with an AI-use disclosure.",
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "humanly_agentic",
+          "humanly_assistant"
+        ],
+        "front_man": "humanly_assistant",
+        "network": "humanly_agentic",
+        "url": "humanly_agentic"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "networks": [
+    {
+      "description": "Four cooperating agents — Detector, Inspector, Cleaner and Prover — that answer one question about a document: what happened to this content? Cleaning is irreversible, so the network asks for consent before it runs.",
+      "front_man": "humanly_assistant",
+      "hocon": "./humanly_agentic.network.json",
+      "name": "humanly_agentic",
+      "sample_queries": [
+        "Check this draft for AI-writing signals and hidden characters.",
+        "What metadata and contact details are travelling with this document?",
+        "Clean this document, but ask me before you change anything.",
+        "Write an AI-use disclosure for this article."
+      ],
+      "tags": [
+        "agentified-website",
+        "content-provenance",
+        "ai-disclosure"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Calls no partner sites. The only irreversible action, clean_document, requires explicit user consent before it runs."
+  },
+  "spec_version": "0.3",
+  "theme": {
+    "primary": "#ff6c47"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "Bring your own key. No key is stored in this site or sent to Humanly."
+  }
+}
